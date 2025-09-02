@@ -1,0 +1,20 @@
+server:
+    port: 8080
+spring:
+    datasource:
+        url: jdbc:sqlite:./notes.db
+        driver-class-name: org.sqlite.JDBC
+    jpa:
+        hibernate:
+            ddl-auto: update # dev-friendly; swap to 'validate' with migrations later
+        properties:
+            hibernate.dialect: org.hibernate.community.dialect.SQLiteDialect
+            hibernate.jdbc.time_zone: UTC
+    jackson:
+        serialization:
+            WRITE_DATES_AS_TIMESTAMPS: false
+
+
+    # CORS (Vue dev server on 5173)
+app:
+    cors-allowed-origins: http://localhost:5173
